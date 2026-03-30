@@ -1,0 +1,20 @@
+IconButton(
+  icon: Icon(Icons.send),
+  onPressed: () async {
+    final text = messageController.text.trim();
+
+    if (text.isNotEmpty) {
+      await db.insertMessage(
+        MessagesCompanion(
+          senderId: Value("user123"),   // required
+          message: Value(text),         // required
+          createdAt: Value(DateTime.now()), // required
+        ),
+      );
+
+      messageController.clear();
+    }
+
+    print("message send");
+  },
+)
